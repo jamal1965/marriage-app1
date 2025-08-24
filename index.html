@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrimony App - تطبيق الزواج</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d63384;
+            --primary-dark: #a61e4d;
+            --secondary-color: #6f42c1;
+            --light-bg: #f8f9fa;
+            --text-dark: #2c3e50;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --border-radius: 16px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            font-family: 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', sans-serif;
+            padding: 10px;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding-bottom: 80px;
+        }
+        
+        /* الهيدر */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .logo {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 8px;
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+        }
+        
+        .language-switcher {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 4px;
+            margin-left: 15px;
+        }
+        
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .lang-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            color: var(--secondary-color);
+            margin-left: 18px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-icon:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        /* نظام التسجيل */
+        .auth-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 500px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .auth-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            text-align: center;
+            flex: 1;
+            font-weight: bold;
+            color: #6c757d;
+            transition: all 0.3s;
+        }
+        
+        .auth-tab.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.15);
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
+        
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .auth-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .social-login {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #dee2e6;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: #6c757d;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #dee2e6;
+        }
+        
+        .divider span {
+            padding: 0 10px;
+        }
+        
+        /* محتوى التطبيق الرئيسي */
+        .app-content {
+            display: none;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs-container {
+            background: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            overflow-x: auto;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #6c757d;
+            position: relative;
+            white-space: nowrap;
+            min-width: 120px;
+        }
+        
+        .tab.active {
+            color: var(--primary-color);
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 40%;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 3px;
+        }
+        
+        .tab:hover {
+            background: #e9ecef;
+        }
+        
+        /* بطاقات المطابقات */
+        .matches-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .match-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+        
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .match-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .match-content {
+            padding: 20px;
+        }
+        
+        .match-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .verified-badge {
+            color: #1da1f2;
+            margin-right: 5px;
+            font-size: 16px;
+        }
+        
+        .match-age {
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+        
+        .match-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .match-info-item {
+            text-align: center;
+        }
+        
+        .match-info-value {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .match-info-label {
+            color: #6c757d;
+            font-size: 12px;
+        }
+        
+        .compatibility-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .compatibility-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 4px;
+        }
+        
+        .compatibility-text {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .match-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .match-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .like-btn {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .like-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .dislike-btn {
+            background: #f8f9fa;
+            color: #6c757d;
+        }
+        
+        .dislike-btn:hover {
+            background: #e9ecef;
+        }
+        
+        .super-like-btn {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .super-like-btn:hover {
+            background: #5a36a9;
+        }
+        
+        /* التنقل السفلي */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 5px;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #adb5bd;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 12px;
+            flex: 1;
+            max-width: 70px;
+        }
+        
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        .nav-item:hover {
+            color: var(--primary-color);
+            background: #f8f9fa;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+        
+        .nav-label {
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* تعديلات للغة الإنجليزية */
+        body[dir="ltr"] {
+            text-align: left;
+        }
+        
+        body[dir="ltr"] .header,
+        body[dir="ltr"] .filter-header,
+        body[dir="ltr"] .match-name,
+        body[dir="ltr"] .compatibility-text {
+            text-align: left;
+        }
+        
+        body[dir="ltr"] .verified-badge {
+            margin-right: 0;
+            margin-left: 5px;
+        }
+        
+        body[dir="ltr"] .nav-icon {
+            margin-left: 0;
+            margin-right: 18px;
+        }
+        
+        body[dir="ltr"] .notification-badge {
+            left: auto;
+            right: -8px;
+        }
+        
+        body[dir="ltr"] .language-switcher {
+            margin-left: 0;
+            margin-right: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .matches-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+            }
+            
+            .tab {
+                min-width: 100px;
+                padding: 12px 10px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- نظام التسجيل والدخول -->
+        <div class="auth-container" id="auth-container">
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-translate="login_tab" data-form="login-form">تسجيل الدخول</div>
+                <div class="auth-tab" data-translate="register_tab" data-form="register-form">إنشاء حساب</div>
+            </div>
+            
+            <!-- نموذج تسجيل الدخول -->
+            <div class="auth-form active" id="login-form">
+                <div class="form-group">
+                    <label class="form-label" data-translate="email_label">البريد الإلكتروني</label>
+                    <input type="email" class="form-input" placeholder="example@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" data-translate="password_label">كلمة المرور</label>
+                    <input type="password" class="form-input" placeholder="********">
+                </div>
+                
+                <div class="form-group">
+                    <a href="#" data-translate="forgot_password">نسيت كلمة المرور؟</a>
+                </div>
+                
+                <button class="auth-btn" data-translate="login_btn">تسجيل الدخول</button>
+                
+                <div class="divider">
+                    <span data-translate="or">أو</span>
+                </div>
+                
+                <div class="social-login">
+                    <p data-translate="social_login">تسجيل الدخول باستخدام</p>
+                    <div class="social-buttons">
+                        <div class="social-btn">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="social-btn">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div class="social-btn">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- نموذج إنشاء حساب -->
+            <div class="auth-form" id="register-form">
+                <div class="form-group">
+                    <label class="form-label" data-translate="fullname_label">الاسم الكامل</label>
+                    <input type="text" class="form-input" placeholder="أحمد محمد">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" data-translate="email_label">البريد الإلكتروني</label>
+                    <input type="email" class="form-input" placeholder="example@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" data-translate="password_label">كلمة المرور</label>
+                    <input type="password" class="form-input" placeholder="********">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" data-translate="gender_label">الجنس</label>
+                    <select class="form-select">
+                        <option data-translate="gender_male">ذكر</option>
+                        <option data-translate="gender_female">أنثى</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" data-translate="birthdate_label">تاريخ الميلاد</label>
+                    <input type="date" class="form-input">
+                </div>
+                
+                <button class="auth-btn" data-translate="register_btn">إنشاء حساب</button>
+                
+                <div class="divider">
+                    <span data-translate="or">أو</span>
+                </div>
+                
+                <div class="social-login">
+                    <p data-translate="social_register">إنشاء حساب باستخدام</p>
+                    <div class="social-buttons">
+                        <div class="social-btn">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="social-btn">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div class="social-btn">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- محتوى التطبيق الرئيسي (مخفي في البداية) -->
+        <div class="app-content" id="app-content">
+            <!-- الهيدر -->
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-heart"></i> <span data-translate="app_name">تطبيق الزواج</span>
+                </div>
+                <div class="header-controls">
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="ar">العربية</button>
+                        <button class="lang-btn" data-lang="en">English</button>
+                    </div>
+                    <div class="nav-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <div class="nav-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويبات الصفحة -->
+            <div class="tabs-container">
+                <div class="tabs">
+                    <div class="tab active" data-translate="tab_matches">المطابقات</div>
+                    <div class="tab" data-translate="tab_discover">اكتشف</div>
+                    <div class="tab" data-translate="tab_likes">الإعجابات</div>
+                    <div class="tab" data-translate="tab_visits">الزيارات</div>
+                </div>
+            </div>
+
+            <!-- بطاقات المطابقات -->
+            <div class="matches-container">
+                <!-- مطابقة 1 -->
+                <div class="match-card">
+                    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" class="match-image">
+                    <div class="match-content">
+                        <div class="match-name">
+                            <i class="fas fa-check-circle verified-badge"></i>
+                            <span data-translate="match1_name">سارة أحمد</span>
+                        </div>
+                        <div class="match-age" data-translate="match1_age">٢٧ سنة، الرياض</div>
+                        
+                        <div class="match-info">
+                            <div class="match-info-item">
+                                <div class="match-info-value">١٦٥</div>
+                                <div class="match-info-label" data-translate="label_height">الطول</div>
+                            </div>
+                            <div class="match-info-item">
+                                <div class="match-info-value">مدرس</div>
+                                <div class="match-info-label" data-translate="label_job">العمل</div>
+                            </div>
+                            <div class="match-info-item">
+                                <div class="match-info-value">مسلم</div>
+                                <div class="match-info-label" data-translate="label_religion">الدين</div>
+                            </div>
+                        </div>
+                        
+                        <div class="compatibility-bar">
+                            <div class="compatibility-progress" style="width: 92%;"></div>
+                        </div>
+                        <div class="compatibility-text" data-translate="compatibility_92">92% توافق</div>
+                        
+                        <div class="match-actions">
+                            <button class="match-btn dislike-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="match-btn super-like-btn">
+                                <i class="fas fa-star"></i>
+                            </button>
+                            <button class="match-btn like-btn">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مطابقة 2 -->
+                <div class="match-card">
+                    <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" class="match-image">
+                    <div class="match-content">
+                        <div class="match-name">
+                            <i class="fas fa-check-circle verified-badge"></i>
+                            <span data-translate="match2_name">فاطمة ناصر</span>
+                        </div>
+                        <div class="match-age" data-translate="match2_age">٢٩ سنة، جدة</div>
+                        
+                        <div class="match-info">
+                            <div class="match-info-item">
+                                <div class="match-info-value">١٦٠</div>
+                                <div class="match-info-label" data-translate="label_height">الطول</div>
+                            </div>
+                            <div class="match-info-item">
+                                <div class="match-info-value">طبيبة</div>
+                                <div class="match-info-label" data-translate="label_job">العمل</div>
+                            </div>
+                            <div class="match-info-item">
+                                <div class="match-info-value">مسلم</div>
+                                <div class="match-info-label" data-translate="label_religion">الدين</div>
+                            </div>
+                        </div>
+                        
+                        <div class="compatibility-bar">
+                            <div class="compatibility-progress" style="width: 88%;"></div>
+                        </div>
+                        <div class="compatibility-text" data-translate="compatibility_88">88% توافق</div>
+                        
+                        <div class="match-actions">
+                            <button class="match-btn dislike-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="match-btn super-like-btn">
+                                <i class="fas fa-star"></i>
+                            </button>
+                            <button class="match-btn like-btn">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- التنقل السفلي -->
+    <div class="footer-nav" id="footer-nav" style="display: none;">
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-home"></i></div>
+            <div class="nav-label" data-translate="nav_home">الرئيسية</div>
+        </div>
+        
+        <div class="nav-item active">
+            <div class="nav-icon"><i class="fas fa-heart"></i></div>
+            <div class="nav-label" data-translate="nav_matches">المطابقات</div>
+        </div>
+        
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-comment"></i></div>
+            <div class="nav-label" data-translate="nav_chats">المحادثات</div>
+        </div>
+        
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-crown"></i></div>
+            <div class="nav-label" data-translate="nav_premium">المميز</div>
+        </div>
+        
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-user"></i></div>
+            <div class="nav-label" data-translate="nav_profile">حسابي</div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الترجمة
+        const translations = {
+            ar: {
+                app_name: "تطبيق الزواج",
+                
+                // تبويبات
+                tab_matches: "المطابقات",
+                tab_discover: "اكتشف",
+                tab_likes: "الإعجابات",
+                tab_visits: "الزيارات",
+                
+                // نظام التسجيل
+                login_tab: "تسجيل الدخول",
+                register_tab: "إنشاء حساب",
+                email_label: "البريد الإلكتروني",
+                password_label: "كلمة المرور",
+                forgot_password: "نسيت كلمة المرور؟",
+                login_btn: "تسجيل الدخول",
+                or: "أو",
+                social_login: "تسجيل الدخول باستخدام",
+                fullname_label: "الاسم الكامل",
+                gender_label: "الجنس",
+                gender_male: "ذكر",
+                gender_female: "أنثى",
+                birthdate_label: "تاريخ الميلاد",
+                register_btn: "إنشاء حساب",
+                social_register: "إنشاء حساب باستخدام",
+                
+                // مطابقات
+                match1_name: "سارة أحمد",
+                match1_age: "٢٧ سنة، الرياض",
+                match2_name: "فاطمة ناصر",
+                match2_age: "٢٩ سنة، جدة",
+                
+                // تسميات
+                label_height: "الطول",
+                label_job: "العمل",
+                label_religion: "الدين",
+                
+                // التوافق
+                compatibility_92: "92% توافق",
+                compatibility_88: "88% توافق",
+                
+                // التنقل
+                nav_home: "الرئيسية",
+                nav_matches: "المطابقات",
+                nav_chats: "المحادثات",
+                nav_premium: "المميز",
+                nav_profile: "حسابي"
+            },
+            en: {
+                app_name: "Matrimony App",
+                
+                // تبويبات
+                tab_matches: "Matches",
+                tab_discover: "Discover",
+                tab_likes: "Likes",
+                tab_visits: "Visits",
+                
+                // نظام التسجيل
+                login_tab: "Login",
+                register_tab: "Register",
+                email_label: "Email Address",
+                password_label: "Password",
+                forgot_password: "Forgot Password?",
+                login_btn: "Login",
+                or: "Or",
+                social_login: "Login with",
+                fullname_label: "Full Name",
+                gender_label: "Gender",
+                gender_male: "Male",
+                gender_female: "Female",
+                birthdate_label: "Date of Birth",
+                register_btn: "Create Account",
+                social_register: "Register with",
+                
+                // مطابقات
+                match1_name: "Sara Ahmed",
+                match1_age: "27 years, Riyadh",
+                match2_name: "Fatima Nasser",
+                match2_age: "29 years, Jeddah",
+                
+                // تسميات
+                label_height: "Height",
+                label_job: "Job",
+                label_religion: "Religion",
+                
+                // التوافق
+                compatibility_92: "92% Match",
+                compatibility_88: "88% Match",
+                
+                // التنقل
+                nav_home: "Home",
+                nav_matches: "Matches",
+                nav_chats: "Chats",
+                nav_premium: "Premium",
+                nav_profile: "Profile"
+            }
+        };
+
+        // عناصر DOM
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const body = document.body;
+        const authContainer = document.getElementById('auth-container');
+        const appContent = document.getElementById('app-content');
+        const footerNav = document.getElementById('footer-nav');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        let currentLang = 'ar';
+
+        // تغيير اللغة
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // تحديث النصوص
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // تحديث اتجاه الصفحة
+            if (lang === 'ar') {
+                body.setAttribute('dir', 'rtl');
+                body.setAttribute('lang', 'ar');
+            } else {
+                body.setAttribute('dir', 'ltr');
+                body.setAttribute('lang', 'en');
+            }
+            
+            // تحديث زر اللغة النشط
+            langButtons.forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // إضافة مستمعي الأحداث لأزرار اللغة
+        langButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const lang = this.getAttribute('data-lang');
+                changeLanguage(lang);
+                
+                // حفظ اللغة المفضلة في localStorage
+                localStorage.setItem('preferredLanguage', lang);
+            });
+        });
+
+        // تبديل بين نماذج التسجيل
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const formId = this.getAttribute('data-form');
+                
+                // إلغاء تفعيل جميع التبويبات والنماذج
+                authTabs.forEach(t => t.classList.remove('active'));
+                authForms.forEach(f => f.classList.remove('active'));
+                
+                // تفعيل التبويب والنموذج الحالي
+                this.classList.add('active');
+                document.getElementById(formId).classList.add('active');
+            });
+        });
+
+        // تسجيل الدخول
+        document.querySelector('#login-form .auth-btn').addEventListener('click', function() {
+            // محاكاة عملية تسجيل الدخول
+            authContainer.style.display = 'none';
+            appContent.style.display = 'block';
+            footerNav.style.display = 'flex';
+            
+            // حفظ حالة تسجيل الدخول
+            localStorage.setItem('isLoggedIn', 'true');
+        });
+
+        // إنشاء حساب
+        document.querySelector('#register-form .auth-btn').addEventListener('click', function() {
+            // محاكاة عملية إنشاء حساب
+            authContainer.style.display = 'none';
+            appContent.style.display = 'block';
+            footerNav.style.display = 'flex';
+            
+            // حفظ حالة تسجيل الدخول
+            localStorage.setItem('isLoggedIn', 'true');
+        });
+
+        // عند تحميل الصفحة، تحقق من اللغة المحفوظة وحالة تسجيل الدخول
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferredLanguage');
+            if (savedLang) {
+                changeLanguage(savedLang);
+            }
+            
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                authContainer.style.display = 'none';
+                appContent.style.display = 'block';
+                footerNav.style.display = 'flex';
+            }
+            
+            // إضافة تفاعلية لأزرار المطابقات
+            document.querySelectorAll('.match-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const card = this.closest('.match-card');
+                    if (this.classList.contains('like-btn') || this.classList.contains('super-like-btn')) {
+                        card.style.transform = 'translateX(100%)';
+                        card.style.opacity = '0';
+                        setTimeout(() => {
+                            card.remove();
+                        }, 300);
+                    } else if (this.classList.contains('dislike-btn')) {
+                        card.style.transform = 'translateX(-100%)';
+                        card.style.opacity = '0';
+                        setTimeout(() => {
+                            card.remove();
+                        }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الزواج - Matrimony App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #d63384;
+        }
+        .btn {
+            background: #d63384;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>تطبيق الزواج</h1>
+        <p>مرحباً بك في تطبيق الزواج - ساعدك في إيجاد شريك الحياة المناسب</p>
+        <button class="btn">بدء الاستخدام</button>
+        <p>تطبيق متكامل بدعم اللغتين العربية والإنجليزية</p>
+    </div>
+</body>
+</html>
